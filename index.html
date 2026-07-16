@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vũ Bá Phước Đạt | Portfolio Năng Lực Số</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================================================
+           SOFT ORANGE GLASSMORPHISM THEME - WARM & HARMONIOUS
+           ========================================================================== */
+        :root {
+            /* Nền Gradient Cam Nhạt Mềm Mại */
+            --bg-body-start: #FFF5EB; /* Cam nhạt kem */
+            --bg-body-end: #FFE8D6; /* Cam sữa */
+            
+            /* Tấm kính mờ (Thẻ Trắng) */
+            --bg-card: rgba(255, 255, 255, 0.85); 
+            --glass-border: rgba(255, 159, 67, 0.3);
+            --glass-border-hover: rgba(255, 159, 67, 0.6);
+            
+            /* Bảng màu chữ dành cho nền sáng */
+            --text-main: #4A3B32; /* Nâu xám trầm ấm */
+            --text-muted: #8A7B72; 
+            
+            /* Màu nhấn rực rỡ (Cam ấm) */
+            --accent-main: #F77F00; 
+            --accent-light: #FF9F43; 
+            --accent-gradient: linear-gradient(90deg, #FF9F43, #F77F00); /* Gradient Nút bấm */
+            
+            /* Bóng đổ Tone Cam */
+            --shadow-soft: 0 10px 30px rgba(247, 127, 0, 0.08);
+            --shadow-hover: 0 15px 40px rgba(247, 127, 0, 0.18);
+            
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            /* Hình nền cố định, mượt mà */
+            background: linear-gradient(135deg, var(--bg-body-start) 0%, var(--bg-body-end) 100%);
+            background-attachment: fixed;
+            color: var(--text-main); 
+            line-height: 1.6; 
+            scroll-behavior: smooth; 
+        }
+
+        /* TẠO HIỆU ỨNG ÁNH SÁNG CAM MỜ ẢO PHÍA SAU */
+        body::before {
+            content: ''; position: fixed; top: -20%; left: -10%; width: 50vw; height: 50vw;
+            background: radial-gradient(circle, rgba(255, 159, 67, 0.15) 0%, transparent 70%);
+            z-index: -1; pointer-events: none;
+        }
+
+        /* NAVBAR */
+        .navbar { 
+            display: flex; justify-content: space-between; align-items: center; 
+            padding: 15px 40px; background: rgba(255, 255, 255, 0.6); 
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            position: sticky; top: 0; z-index: 100; 
+            border-bottom: 1px solid rgba(255, 159, 67, 0.2); 
+        }
+        .nav-brand { font-size: 20px; font-weight: 800; color: var(--text-main); letter-spacing: 1px;}
+        .nav-brand span { color: var(--accent-main); }
+        .nav-links { display: flex; gap: 30px; list-style: none; }
+        .nav-links a { font-size: 14px; font-weight: 600; color: var(--text-muted); text-decoration: none; transition: var(--transition); }
+        .nav-links a:hover, .nav-links a.active { color: var(--accent-main); }
+
+        /* BỐ CỤC CHUNG */
+        .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; display: flex; flex-direction: column; gap: 40px; }
+        
+        .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+        /* HERO SECTION */
+        .hero-grid { display: grid; grid-template-columns: 350px 1fr; gap: 40px; align-items: center; }
+
+        /* Glass Card Chung */
+        .glass-card {
+            background: var(--bg-card); 
+            backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px);
+            border: 1px solid var(--glass-border); 
+            border-radius: var(--radius-lg); 
+            box-shadow: var(--shadow-soft); 
+            transition: var(--transition);
+        }
+
+        .id-card { overflow: hidden; }
+        .id-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); border-color: var(--glass-border-hover); }
+        
+        .avatar-box { position: relative; height: 320px; width: 100%; overflow: hidden;}
+        .avatar-box img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+        .id-card:hover .avatar-box img { transform: scale(1.05); }
+        
+        .status-badge { 
+            position: absolute; bottom: 15px; left: 15px; background: rgba(255,255,255,0.9); 
+            backdrop-filter: blur(10px); padding: 8px 16px; border-radius: 20px; 
+            font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 8px; color: var(--accent-main);
+            box-shadow: 0 4px 15px rgba(247, 127, 0, 0.2); 
+        }
+        .status-badge .dot { width: 10px; height: 10px; background: var(--accent-main); border-radius: 50%; box-shadow: 0 0 8px var(--accent-main); }
+        
+        .id-info { padding: 25px; }
+        .id-info h1 { font-size: 26px; color: var(--accent-main); margin-bottom: 5px; line-height: 1.2; }
+        .id-info .role { font-size: 14px; color: var(--text-muted); font-weight: 500; margin-bottom: 20px;}
+        .id-info ul { list-style: none; border-top: 1px solid rgba(255, 159, 67, 0.3); padding-top: 20px;}
+        .id-info li { font-size: 13px; color: var(--text-main); margin-bottom: 12px; display: flex; align-items: center; gap: 10px; font-weight: 500;}
+
+        /* Bản tuyên ngôn */
+        .hero-vision { padding: 20px 0; }
+        .pills { display: flex; gap: 10px; margin-bottom: 20px; }
+        .pill-yellow { background: #FFF3CD; color: #856404; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; border: 1px solid rgba(255, 193, 7, 0.3);}
+        .pill-orange { background: rgba(247, 127, 0, 0.15); color: var(--accent-main); padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; border: 1px solid rgba(247, 127, 0, 0.3);}
+        
+        .hero-vision h2 { font-size: 40px; color: var(--text-main); margin-bottom: 25px; line-height: 1.2; font-weight: 800;}
+        .text-gradient { background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        
+        .hero-vision p { font-size: 15px; color: var(--text-muted); line-height: 1.8; margin-bottom: 20px; text-align: justify; }
+
+        /* Nút bấm */
+        .actions { display: flex; gap: 15px; margin-top: 30px; }
+        .btn-primary { 
+            background: var(--accent-gradient); color: #FFF; padding: 14px 28px; 
+            border-radius: 30px; font-size: 13px; font-weight: 800; text-decoration: none; 
+            transition: var(--transition); box-shadow: 0 8px 20px rgba(247, 127, 0, 0.3);
+        }
+        .btn-primary:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 12px 25px rgba(247, 127, 0, 0.4); color: #FFF;}
+        .btn-outline { 
+            background: rgba(255, 255, 255, 0.5); color: var(--accent-main); padding: 14px 28px; 
+            border-radius: 30px; border: 1px solid var(--accent-light); font-size: 13px; font-weight: 700; 
+            text-decoration: none; transition: var(--transition); 
+        }
+        .btn-outline:hover { background: #FFF; border-color: var(--accent-main); transform: translateY(-3px); box-shadow: 0 5px 15px rgba(247, 127, 0, 0.15);}
+
+        /* MODULES GRID */
+        .section-heading { font-size: 14px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 20px; letter-spacing: 1px; display: flex; align-items: center; gap: 8px;}
+        .section-heading span { color: var(--accent-main); font-size: 18px; }
+
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        
+        .module-card { padding: 30px; position: relative; display: flex; flex-direction: column; gap: 12px; cursor: pointer; z-index: 1; }
+        .module-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); border-color: var(--glass-border-hover); background: #FFFFFF;}
+        
+        .watermark {
+            position: absolute; top: 15px; left: 25px; font-size: 55px; 
+            font-weight: 800; color: rgba(255, 159, 67, 0.15); line-height: 1; z-index: 0;
+            transition: var(--transition);
+        }
+        .module-card:hover .watermark { color: rgba(247, 127, 0, 0.2); transform: scale(1.05) translateX(5px); }
+        
+        .card-header { display: flex; justify-content: flex-end; z-index: 2; margin-bottom: 20px;}
+        .status-pill { background: rgba(247, 127, 0, 0.1); color: var(--accent-main); font-size: 10px; font-weight: 800; padding: 6px 12px; border-radius: 20px; letter-spacing: 0.5px; border: 1px solid rgba(247, 127, 0, 0.2);}
+        
+        .module-title { font-size: 15px; color: var(--text-main); font-weight: 800; z-index: 2; margin-top: 10px;}
+        .module-topic { font-size: 12px; color: var(--accent-main); font-weight: 700; text-transform: uppercase; z-index: 2; letter-spacing: 0.5px;}
+        .module-desc { font-size: 13.5px; color: var(--text-muted); line-height: 1.6; z-index: 2; flex-grow: 1; }
+        
+        .btn-detail { background: none; border: none; color: var(--text-main); font-weight: 700; font-size: 13px; text-align: left; cursor: pointer; z-index: 2; transition: var(--transition); padding: 0;}
+        .module-card:hover .btn-detail { color: var(--accent-main); transform: translateX(5px); }
+
+        /* CLOUD DRAWER & KẾT LUẬN */
+        .pod { padding: 40px; }
+        .pod-title { font-size: 14px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 5px; font-weight: 700; letter-spacing: 1px;}
+        .pod-title span { color: var(--accent-main); font-size: 18px; }
+        .pod-subtitle { font-size: 22px; margin-bottom: 25px; color: var(--text-main); font-weight: 800;}
+
+        .file-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .file-btn { 
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            padding: 16px; background: rgba(255,255,255,0.6); border: 1px dashed rgba(255, 159, 67, 0.8); 
+            border-radius: var(--radius-md); font-size: 13px; font-weight: 700; 
+            color: var(--text-main); transition: var(--transition); text-decoration: none;
+        }
+        .file-btn:hover { 
+            background: #FFF; border-style: solid; border-color: var(--accent-main); 
+            color: var(--accent-main); box-shadow: var(--shadow-hover); transform: translateY(-3px);
+        }
+
+        .conclusion-text p { font-size: 15px; color: var(--text-muted); line-height: 1.8; margin-bottom: 15px; text-align: justify; }
+
+        /* MODAL NHẬT KÝ CHI TIẾT (GLASSMORPHISM) */
+        .modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.4); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); }
+        .modal-content { 
+            background: #FFFFFF; border: 1px solid var(--glass-border-hover);
+            margin: 5% auto; padding: 40px; border-radius: var(--radius-lg); width: 90%; max-width: 700px; 
+            box-shadow: 0 25px 50px rgba(247, 127, 0, 0.15); position: relative; animation: modalPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); max-height: 85vh; overflow-y: auto;
+        }
+        @keyframes modalPop { 0% { transform: scale(0.9); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+        
+        .close-btn { position: absolute; right: 30px; top: 30px; width: 32px; height: 32px; background: #FFF5EB; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: bold; color: var(--accent-main); cursor: pointer; transition: var(--transition); border: none;}
+        .close-btn:hover { background: var(--accent-main); color: #fff; transform: rotate(90deg); }
+
+        .modal-sub { font-size: 12px; color: var(--accent-light); font-weight: 700; margin-bottom: 5px; text-transform: uppercase;}
+        .modal-main-title { font-size: 22px; color: var(--text-main); margin-bottom: 5px; font-weight: 800;}
+        .modal-context { font-size: 13px; color: var(--text-muted); margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px solid rgba(255, 159, 67, 0.3); }
+
+        .log-title { font-size: 13px; font-weight: 700; margin-bottom: 15px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+        .log-item { background: #FFFBF7; border: 1px solid rgba(255, 159, 67, 0.3); padding: 16px 20px; border-radius: 12px; margin-bottom: 12px; font-size: 14px; color: var(--text-main); line-height: 1.6; transition: var(--transition); border-left: 4px solid var(--accent-light); }
+        .log-item:hover { background: #fff; box-shadow: 0 4px 12px rgba(247, 127, 0, 0.08); border-color: var(--accent-light); }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .hero-grid, .grid-3, .file-grid { grid-template-columns: 1fr; }
+            .avatar-box { height: 350px; }
+            .hero-vision h2 { font-size: 32px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-brand">PORTFOLIO<span>.</span></div>
+        <ul class="nav-links">
+            <li><a href="#hero" class="active">Giới thiệu</a></li>
+            <li><a href="#modules">Phân hệ bài tập</a></li>
+            <li><a href="#conclusion">Kết luận</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        
+        <!-- HERO SECTION -->
+        <section id="hero" class="hero-grid fade-up">
+            <!-- Thẻ ID -->
+            <div class="id-card glass-card">
+                <div class="avatar-box">
+                    <img src="avatar.jpg" alt="Vũ Bá Phước Đạt">
+                    <div class="status-badge"><span class="dot"></span> Tư duy linh hoạt</div>
+                </div>
+                <div class="id-info">
+                    <h1>Vũ Bá Phước Đạt</h1>
+                    <p class="role">Sinh viên Kinh tế Quốc tế (KTQT)</p>
+                    <ul>
+                        <li>🎓 Trường Đại học Kinh tế - ĐHQGHN</li>
+                        <li>🆔 Mã SV: 25050888 • Ngành: Kinh tế Quốc tế</li>
+                        <li>💼 Mục tiêu: Chuyên viên kinh doanh quốc tế / Xuất nhập khẩu</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Tuyên ngôn -->
+            <div class="hero-vision">
+                <div class="pills">
+                    <span class="pill-yellow">VNU-UEB</span>
+                    <span class="pill-orange">✓ Đa quốc gia & Toàn cầu hóa</span>
+                </div>
+                <h2>Định vị bản thân qua <br><span class="text-gradient">Tư duy số hóa</span></h2>
+                <p>Bước vào môi trường đại học với chuyên ngành Kinh tế Quốc tế, mình mang trong mình khao khát trở thành một chuyên viên sắc bén trong lĩnh vực kinh doanh và xuất nhập khẩu tại các doanh nghiệp đa quốc gia. Cân bằng với nhịp độ học tập nhộn nhịp, việc chìm đắm vào những giai điệu âm nhạc và những thước phim hay chính là cách để mình nạp lại năng lượng sáng tạo mỗi ngày.</p>
+                <p>Khóa học Nhập môn công nghệ số và ứng dụng trí tuệ nhân tạo là một bước đệm hoàn hảo để mình chuẩn bị hành trang bước ra toàn cầu. Từ kỹ năng hệ thống hóa dữ liệu, quản trị tiến độ dự án, cho đến việc sử dụng AI phân tích tài chính đầu tư và chuỗi cung ứng, mình đã sẵn sàng ứng dụng những kiến thức công nghệ hiện đại này để tối ưu hóa quy trình kinh doanh và vươn xa trên thị trường quốc tế.</p>
+                <div class="actions">
+                    <a href="#modules" class="btn-primary">KHÁM PHÁ HÀNH TRÌNH</a>
+                    <a href="#cloud" class="btn-outline">TÀI LIỆU MINH CHỨNG</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODULES -->
+        <section id="modules" class="fade-up">
+            <h3 class="section-heading"><span>✨</span> NHẬT KÝ THỰC HÀNH CỦA MÌNH</h3>
+            
+            <div class="grid-3">
+                <div class="module-card glass-card" onclick="openModal('w1')">
+                    <div class="watermark">W01</div>
+                    <div class="card-header"><span class="status-pill">✓ HOÀN THÀNH</span></div>
+                    <h4 class="module-title">Bài 1 - Mục 1.4</h4>
+                    <h5 class="module-topic">THAO TÁC CƠ BẢN VỚI TỆP TIN</h5>
+                    <p class="module-desc">Xây dựng nền tảng quản lý tài nguyên máy tính vững chắc thông qua cấu trúc thư mục tối ưu trên File Explorer.</p>
+                    <button class="btn-detail">Xem góc nhỏ của mình →</button>
+                </div>
+
+                <div class="module-card glass-card" onclick="openModal('w2')">
+                    <div class="watermark">W02</div>
+                    <div class="card-header"><span class="status-pill">✓ HOÀN THÀNH</span></div>
+                    <h4 class="module-title">Bài 2 - Mục 2.4</h4>
+                    <h5 class="module-topic">TÌM KIẾM THÔNG TIN HỌC THUẬT</h5>
+                    <p class="module-desc">Nghiên cứu về tác động của AI đến chuỗi cung ứng toàn cầu dựa trên các báo cáo thực tiễn từ World Bank, OECD.</p>
+                    <button class="btn-detail">Xem góc nhỏ của mình →</button>
+                </div>
+
+                <div class="module-card glass-card" onclick="openModal('w3')">
+                    <div class="watermark">W03</div>
+                    <div class="card-header"><span class="status-pill">✓ HOÀN THÀNH</span></div>
+                    <h4 class="module-title">Bài 3 - Mục 3.4</h4>
+                    <h5 class="module-topic">VIẾT PROMPT HIỆU QUẢ</h5>
+                    <p class="module-desc">Áp dụng nguyên tắc CLEAR giúp AI giải thích các khái niệm vĩ mô phức tạp trở nên dễ hiểu, sinh động.</p>
+                    <button class="btn-detail">Xem góc nhỏ của mình →</button>
+                </div>
+
+                <div class="module-card glass-card" onclick="openModal('w4')">
+                    <div class="watermark">W04</div>
+                    <div class="card-header"><span class="status-pill">✓ HOÀN THÀNH</span></div>
+                    <h4 class="module-title">Bài 4 - Mục 4.4</h4>
+                    <h5 class="module-topic">CÔNG CỤ HỢP TÁC TRỰC TUYẾN</h5>
+                    <p class="module-desc">Phối hợp nhịp nhàng làm video công nghệ với Trello, Google Docs và lưu trữ dữ liệu an toàn trên Google Drive.</p>
+                    <button class="btn-detail">Xem góc nhỏ của mình →</button>
+                </div>
+
+                <div class="module-card glass-card" onclick="openModal('w5')">
+                    <div class="watermark">W05</div>
+                    <div class="card-header"><span class="status-pill">✓ HOÀN THÀNH</span></div>
+                    <h4 class="module-title">Bài 5 - Mục 5.4</h4>
+                    <h5 class="module-topic">SÁNG TẠO NỘI DUNG SỐ</h5>
+                    <p class="module-desc">Triển khai dự án truyền thông "Thấu cảm học đường" bằng kịch bản từ Gemini và thiết kế ảnh bằng Midjourney.</p>
+                    <button class="btn-detail">Xem góc nhỏ của mình →</button>
+                </div>
+
+                <div class="module-card glass-card" onclick="openModal('w6')">
+                    <div class="watermark">W06</div>
+                    <div class="card-header"><span class="status-pill">✓ HOÀN THÀNH</span></div>
+                    <h4 class="module-title">Bài 6 - Mục 6.4</h4>
+                    <h5 class="module-topic">AI CÓ TRÁCH NHIỆM</h5>
+                    <p class="module-desc">Xây dựng đề cương phân tích tài chính chuyên sâu và hiểu rõ ranh giới đạo đức khi tích hợp AI vào nghiên cứu.</p>
+                    <button class="btn-detail">Xem góc nhỏ của mình →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- CLOUD DRAWER -->
+        <section id="cloud" class="pod glass-card fade-up">
+            <h3 class="pod-title"><span>📁</span> NGĂN KÉO TÀI LIỆU</h3>
+            <h4 class="pod-subtitle">| Hệ Thống Tệp Tin Minh Chứng Gốc (PDF)</h4>
+            <div class="file-grid">
+                <a href="BÀI_TẬP_TUẦN_1.pdf" class="file-btn" target="_blank">📄 Báo cáo Phân hệ Tuần 1</a>
+                <a href="BÀI_TẬP_TUẦN_2.pdf" class="file-btn" target="_blank">📄 Báo cáo Phân hệ Tuần 2</a>
+                <a href="BÀI_TẬP_TUẦN_3.pdf" class="file-btn" target="_blank">📄 Báo cáo Phân hệ Tuần 3</a>
+                <a href="BÀI_TẬP_TUẦN_4.pdf" class="file-btn" target="_blank">📄 Báo cáo Phân hệ Tuần 4</a>
+                <a href="BÀI_TẬP_TUẦN_5.pdf" class="file-btn" target="_blank">📄 Báo cáo Phân hệ Tuần 5</a>
+                <a href="BÀI_TẬP_TUẦN_6.pdf" class="file-btn" target="_blank">📄 Báo cáo Phân hệ Tuần 6</a>
+            </div>
+        </section>
+
+        <!-- KẾT LUẬN -->
+        <section id="conclusion" class="pod glass-card fade-up">
+            <h3 class="pod-title"><span style="color: var(--accent-light);">🌟</span> NHÌN LẠI CHẶNG ĐƯỜNG</h3>
+            <h4 class="pod-subtitle">| Kết Luận Chung</h4>
+            <div class="conclusion-text">
+                <p>Khép lại môn học <strong>Nhập môn Công nghệ số và Ứng dụng AI</strong>, những gì mình nhận được không chỉ là các kỹ năng thao tác công cụ, mà là một bước chuyển mình lớn về tư duy. Mình đã hiểu được cách biến AI từ một khái niệm kỹ thuật xa lạ thành "người trợ lý" thông minh giúp mình xử lý dữ liệu quốc tế, lên kịch bản truyền thông và phân tích tài chính doanh nghiệp.</p>
+                <p>Thông qua từng tuần làm bài tập, từ quản trị tiến độ nhóm đến thực hành viết prompt có cấu trúc rõ ràng, mình đã tự rèn luyện thói quen làm việc khoa học, tỉ mỉ và luôn giữ vững tinh thần kiểm chứng, minh bạch trong học thuật.</p>
+                <p>Với hành trang năng lực số hiện đại này, mình tin rằng bản thân đã có một lợi thế cạnh tranh mạnh mẽ để không ngừng hoàn thiện, tiến gần hơn tới ước mơ trở thành chuyên viên xuất sắc trong các tập đoàn đa quốc gia và tự tin hội nhập vào kỷ nguyên số hóa.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL NHẬT KÝ -->
+    <div id="logModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">✕</button>
+            <p id="modal-subtitle" class="modal-sub"></p>
+            <h3 id="modal-title" class="modal-main-title"></h3>
+            <p class="modal-context">Góc nhỏ: <span id="modal-context"></span></p>
+            <h4 class="log-title">| NHẬT KÝ THỰC HÀNH CỦA MÌNH</h4>
+            <div id="modal-logs"></div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Navbar Active & Cuộn mượt
+        document.querySelectorAll('.nav-links a, .actions a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if(targetId.startsWith('#')) {
+                    document.querySelectorAll('.nav-links a').forEach(el => el.classList.remove('active'));
+                    if(!this.classList.contains('btn-primary') && !this.classList.contains('btn-outline')) {
+                        this.classList.add('active');
+                    }
+                    window.scrollTo({
+                        top: document.querySelector(targetId).offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Hiệu ứng Fade-up
+        const fadeElements = document.querySelectorAll('.fade-up');
+        const appearObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+        fadeElements.forEach(el => appearObserver.observe(el));
+
+        // Dữ liệu Modal trích xuất từ báo cáo của Vũ Bá Phước Đạt
+        const logsData = {
+            'w1': {
+                subtitle: "BÀI 1 – MỤC 1.4 HỒ SƠ THỰC HÀNH", title: "Thao tác cơ bản với tệp tin và thư mục", context: "Sắp xếp không gian hệ thống",
+                logs: [
+                    "Khởi chạy File Explorer, tạo thư mục gốc ThucHanh_VuBaPhuocDat[cite: 22].", 
+                    "Tạo tệp văn bản GhiChu.txt và đổi tên tệp thành GhiChuQuanTrong.txt[cite: 22].", 
+                    "Tạo thư mục con TaiLieu, thực hành sao chép và chèn tệp tin (Copy & Paste) vào thư mục mới[cite: 22].", 
+                    "Di chuyển tệp DiChuyen.txt, thực hành xóa vào Thùng rác và xóa vĩnh viễn (Shift + Delete)[cite: 22]."
+                ]
+            },
+            'w2': {
+                subtitle: "BÀI 2 – MỤC 2.4 HỒ SƠ THỰC HÀNH", title: "Tìm kiếm và Đánh giá Thông tin Học thuật", context: "Nghiên cứu chuỗi cung ứng toàn cầu",
+                logs: [
+                    "Xác định đề tài: Ảnh hưởng của trí tuệ nhân tạo (AI) đến thương mại và chuỗi cung ứng toàn cầu[cite: 23].", 
+                    "Thu thập tài liệu từ Google Scholar và báo cáo của các tổ chức quốc tế như World Bank, OECD, UNCTAD, McKinsey[cite: 23].", 
+                    "Đánh giá độ tin cậy của 10 tài liệu được công bố sau năm 2018 và trích dẫn theo chuẩn Harvard[cite: 23]."
+                ]
+            },
+            'w3': {
+                subtitle: "BÀI 3 – MỤC 3.4 HỒ SƠ THỰC HÀNH", title: "Kỹ nghệ viết Prompt hiệu quả", context: "Thiết kế Prompt nâng cao",
+                logs: [
+                    "Thiết kế prompt tóm tắt tài liệu học thuật (Role Prompting + Chain-of-Thought + Output Formatting - Markdown, bullet points)[cite: 24].", 
+                    "Yêu cầu AI giải thích khái niệm 'Bẫy thanh khoản' (Liquidity Trap) bằng ví dụ lạm phát trên bàn cờ tỷ phú[cite: 24].", 
+                    "Tạo bộ câu hỏi ôn tập chủ đề Hiến pháp Việt Nam theo các cấp độ của thang đo Bloom[cite: 24].", 
+                    "Đúc kết nguyên tắc viết prompt CLEAR (Context, Limit, Explicit Instructions, Analogy & Examples, Role)[cite: 24]."
+                ]
+            },
+            'w4': {
+                subtitle: "BÀI 4 – MỤC 4.4 HỒ SƠ THỰC HÀNH", title: "Điều phối dự án nhóm", context: "Dự án Video Công nghệ số",
+                logs: [
+                    "Ứng dụng Trello theo mô hình Kanban (Cần làm, Đang làm, Đã hoàn thành) để quản lý luồng công việc làm video[cite: 25].", 
+                    "Trực tiếp xây dựng Bảng phân công công việc và soạn thảo biên bản họp trực tuyến trên Google Docs[cite: 25].", 
+                    "Phân loại kho lưu trữ Script, Raw Footage, Voice và Final Video gọn gàng trên Google Drive[cite: 25].", 
+                    "Đóng vai trò tổng hợp nội dung và đưa ra kết luận, định hướng phát triển cho dự án[cite: 25]."
+                ]
+            },
+            'w5': {
+                subtitle: "BÀI 5 – MỤC 5.4 HỒ SƠ THỰC HÀNH", title: "Sáng tạo nội dung với AI", context: "Chiến dịch truyền thông 'Thấu cảm học đường'",
+                logs: [
+                    "Lên ý tưởng và viết kịch bản phân cảnh video TikTok/Reels (<60s) bằng công cụ Gemini[cite: 26].", 
+                    "Dùng công cụ Midjourney/DALL-E 3 tạo hình ảnh minh họa 3D phong cách hoạt hình Pixar[cite: 26].", 
+                    "Ứng dụng tính năng Magic Design của Canva AI tự động thiết kế bộ slide thuyết trình dự án truyền thông[cite: 26]."
+                ]
+            },
+            'w6': {
+                subtitle: "BÀI 6 – MỤC 6.4 HỒ SƠ THỰC HÀNH", title: "AI có trách nhiệm", context: "Khung năng lực sử dụng AI học thuật",
+                logs: [
+                    "Nghiên cứu chính sách của ĐHQGHN và lập đề cương thuyết trình dự án phân tích đầu tư của Tập đoàn Hòa Phát bằng ChatGPT[cite: 27].", 
+                    "Sử dụng AI tạo cấu trúc logic, sau đó tự tay tính toán lại các chỉ số thanh khoản bằng dữ liệu thực tế[cite: 27].", 
+                    "Xây dựng bộ 5 nguyên tắc cá nhân: Bộ não là tối thượng, Hoài nghi công nghệ, Minh bạch tuyệt đối, Không xâm phạm bảo mật, Phát triển kỹ năng[cite: 27].",
+                    "Thiết kế Infographic 'Tư duy đúng khi sử dụng AI trong Đại học' làm rõ hành vi Nên và Không Nên làm[cite: 27]."
+                ]
+            }
+        };
+
+        const modal = document.getElementById("logModal");
+        function openModal(weekKey) {
+            const data = logsData[weekKey];
+            if(data) {
+                document.getElementById("modal-subtitle").innerText = data.subtitle;
+                document.getElementById("modal-title").innerText = data.title;
+                document.getElementById("modal-context").innerText = data.context;
+                
+                const logsContainer = document.getElementById("modal-logs");
+                logsContainer.innerHTML = ""; 
+                data.logs.forEach(log => {
+                    const div = document.createElement("div");
+                    div.className = "log-item"; div.innerHTML = log;
+                    logsContainer.appendChild(div);
+                });
+                modal.style.display = "block";
+                document.body.style.overflow = "hidden";
+            }
+        }
+        function closeModal() {
+            modal.style.display = "none";
+            document.body.style.overflow = "auto";
+        }
+        window.onclick = function(e) { if (e.target == modal) closeModal(); }
+    </script>
+</body>
+</html>
